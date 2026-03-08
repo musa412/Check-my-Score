@@ -1,0 +1,217 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Data Checker</title>
+</head>
+<body>
+    <h1>Welcome to the Student Data Checker</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label for="cne">CNE:</label>
+        <input type="text" id="cne" name="cne" required><br><br>
+
+        <label for="cin">CIN:</label>
+        <input type="text" id="cin" name="cin" required><br><br>
+
+        <label for="full_name">Full Name:</label>
+        <input type="text" name="name" placeholder="Full Name" required><br><br>
+
+        <label for="major">Major:</label>
+        <select name="major" required>
+            <option value="CDL">CDL</option>
+            <option value="GC">GC</option>
+            <option value="GB">GB</option>
+            <option value="IGE">IGE</option>
+            <option value="MGF">MGF</option>
+            <option value="MPCN">MPCN</option>
+        </select><br><br>
+
+        <label for="semester">Semester:</label>
+        <select name="semester" required>
+            {% for s in range(1, 7) %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label for="session">Session:</label>
+        <select name="session" required>
+            <option value="normal">Normal</option>
+            <option value="rattrapage">Rattrapage</option>
+            <option value="annule">Annule</option>
+        </select>
+        <br>
+        <br>
+
+        <input type="hidden" name="year" value="2025">
+
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>authentication</title>
+    <link rel="stylesheet" href="/static/css/authentication.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="top">
+      <div class="hot">
+        HOT ANNOUNCEMENT: The scores of the second semester of 2025 will be
+        publish in 25 JUIN 2025, Stay Turned
+      </div>
+      <nav>
+        <div class="logo">
+          <img src="/static/img/logo.png" alt="Company Logo" />
+        </div>
+        <ul>
+          <li>
+            <a href="/">
+              <i class="fa-solid fa-house"></i>
+              <span>home</span>
+            </a>
+          </li>
+          <li>
+            <a href="/services">
+              <i class="fa-solid fa-list"></i>
+              <span>services</span>
+            </a>
+          </li>
+          <li>
+            <a href="/tutorial">
+              <i class="fa-solid fa-book"></i>
+              <span>tutorial</span>
+            </a>
+          </li>
+          <li>
+            <a href="/about">
+              <i class="fa-solid fa-address-card"></i>
+              <span>about us</span>
+            </a>
+          </li>
+        </ul>
+        <div class="contact">
+          <a href="/contact">
+            <i class="fa-solid fa-envelope"></i>
+            contact us
+          </a>
+        </div>
+      </nav>
+    </div>
+    <header>
+      <img src="/static/img/authentication.png" alt="photo" />
+      <h3>authentication</h3>
+      <p>Pls Fill th form to authenticate you’re th score owners</p>
+    </header>
+    <main>
+      {% if error %}
+        <p style="color: red;">{{ error }}</p>
+      {% endif %}
+      <form method="POST">
+
+
+        <div class="first">
+          <div class="CIN">
+            <label for="cin">CIN Number <span>*</span></label>
+            <input type="text" id="cin" name="cin" required placeholder="Enter Your CIN"/>
+          </div>
+          <div class="name">
+            <label for="name"
+              >Full Name (first then second name) <span>*</span></label
+            >
+            <input type="text" id="name" name="name" required placeholder="Enter Your Full Name"/>
+          </div>
+        </div>
+        <div class="second">
+          <div class="cne">
+            <label for="cne">CNE Number <span>*</span></label>
+            <input type="text" id="cne" name="cne" required placeholder="Enter Your CNE"/>
+          </div>
+          <div class="magor">
+            <label for="major">Major:</label>
+            <select name="major" required>
+                <option value="CDL">Coception et development des logiciel(CDL)</option>
+                <option value="GC" disabled>GC</option>
+                <option value="GB" disabled>GB</option>
+                <option value="IGE" disabled>IGE</option>
+                <option value="MGF" disabled>MGF</option>
+                <option value="MPCN" disabled>MPCN</option>
+            </select>
+            
+          </div>
+        </div>
+        <div class="therd">
+
+
+            <div class="Semester">
+  <label for="semester">Semester:</label>
+  <select name="semester" required>
+    {% for s in range(1, 8) %}
+      <option value="{{ s }}" {% if s >= 3 %}disabled{% endif %}>{{ s }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+
+          <div class="forth">
+            <label for="session">Session: <span>*</span></label>
+            <select name="session" id="session">
+              <option value="normal">Normal</option>
+              <option value="rattrapage">Rattrapage</option>
+              <!-- <option value="annule">Annule</option> -->
+            </select>
+          </div>
+        </div>
+        <input type="hidden" name="year" value="2025">
+        <button type="submit">
+            GET MY SCORES
+        </button>
+      </form>
+    </main>
+    <footer>
+      <div class="content">
+        <div class="logo">
+          <img src="/static/img/footer_logo.png" alt="logo">
+        </div>
+        <div class="location">
+          <img src="/static/img/location.png" alt="Location Icon" />
+          <div class="text4">
+            <h3>ECOLE SUPERIEURE DE TECHNOLOGY DE LAAYOUNE</h3>
+            <p>
+              25 MARS LAAYOUNE,<br />
+              SAKIA ELHAMRA,<br />
+              MOROCCO
+            </p>
+          </div>
+        </div>
+        <div class="media">
+          <img src="/static/img/sotial.png" alt="Social Media Icons" />
+          <div class="list">
+            <h3>SOCIAL MEDIA</h3>
+            <ul>
+              <li>YOUTUBE</li>
+              <li>LINKDEN</li>
+              <li>INSTAGRAM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <br />
+      <div class="bat">
+        <p>Copyright © 2025. All rights reserved</p>
+      </div>
+    </footer>
+  </body>
+</html>

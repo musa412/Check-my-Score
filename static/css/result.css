@@ -1,0 +1,337 @@
+ /* Hide unwanted elements in PDF/print */
+        @media print {
+            .no-print, nav, .top, .hot, footer, .media, .logo, .contact, .bat {
+                display: none !important;
+            }
+            body {
+                margin: 0;
+                background: #fff;
+            }
+            .content {
+                margin: 0;
+                box-shadow: none;
+                border: none;
+                padding: 10px !important;
+            }
+            .module-table {
+                box-shadow: none;
+                /* border: 1px solid #333; */
+            }
+            .information {
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                gap: 30px !important;
+                margin-bottom: 0 !important;
+            }
+            .information .left, .information .right {
+                width: 48% !important;
+            }
+            .information h3 {
+                font-size: 13px !important;
+                margin: 2px 0 5px 0 !important;
+                font-weight: normal !important;
+            }
+            .information h3 strong {
+                font-weight: 600 !important;
+            }
+            .content h2, .content h4 {
+                margin-bottom: 8px !important;
+                margin-top: 8px !important;
+                font-size: 16px !important;
+            }
+            .print-logo {
+                display: block !important;
+            }
+        }
+
+
+
+        * {
+  padding: 0;
+  margin: 0;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    font-family: sans-serif;
+}
+.hot {
+  text-align: center;
+  background-color: #838cfa;
+  color: white;
+  font-family: sans-serif;
+  height: 20px;
+}
+.top nav {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  background-color: white;
+  position: static;
+  z-index: 1000;
+  top: 0;
+  box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.4);
+  margin-bottom: 50px;
+  border-radius: 10px;
+}
+.top nav .logo {
+  width: 150px;
+  margin-right: 20px;
+}
+.top nav .logo img {
+  width: 100%;
+}
+.top nav ul {
+  list-style: none;
+}
+.top nav ul li {
+  display: inline-block;
+  margin: 0px 15px 0px 15px;
+}
+.top nav ul li a {
+  font-family: sans-serif;
+  text-decoration: none;
+  color: black;
+}
+.top nav ul li .active {
+  border-bottom: 2px solid black;
+}
+.top .contact a {
+  background-color: #838cfa;
+  color: white;
+  border-radius: 14px;
+  text-decoration: none;
+  padding: 6px;
+  font-family: sans-serif;
+  text-transform: capitalize;
+  transition: 0.5s;
+  border: 2px solid #838cfa;
+}
+nav ul li a:hover {
+  border-bottom: 2px solid black;
+}
+nav .contact:hover a {
+  background-color: transparent;
+  color: #838cfa;
+}
+header{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+header h1{
+    color: #5046B9;
+    font-weight: 400;
+}
+header p{
+    width: 70%;
+    text-align: center;
+    margin-top: 20px;
+}
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #121212db;
+  width: 100%;
+}
+
+footer .content {
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around; /* Fixed invalid value */
+  color: white;
+  font-size: 10px;
+  margin-top: 9px;
+}
+
+footer .content .media {
+  margin-left: 150px;
+  display: flex;
+  flex-direction: row;
+}
+
+footer .content .media img,
+footer .content .location img {
+  width: 30px;
+  height: 30px;
+  margin-right: 7px;
+}
+
+footer .content .location {
+  display: flex;
+  flex-direction: row;
+}
+
+footer .content .media .list {
+  list-style-position: inside;
+}
+
+footer .bat {
+  color: white;
+  font-weight: 200;
+  font-size: 15px;
+  padding-bottom: 5px;
+}
+footer .logo img{
+  width: 150px;
+  margin-right: 250px;
+}
+main{
+  display: flex;
+  align-items: center;
+  margin: 40px;
+  flex-direction: column;
+}
+main .print-logo {
+    display: none;
+    text-align: center;
+    margin-bottom: 10px;
+}
+main .content{
+  width: 80%;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 20px;
+}
+main .content .information{
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+main .content .information .right ,.left{
+  text-align: left;
+}
+main .content table {
+  width: 100%;
+  border-spacing: 0px;
+  margin-top: 25px;
+  border-collapse: collapse;
+}
+main .content table tr th,
+main .content table tr td {
+  padding: 10px;
+  border: 1px solid black;
+}
+main a{
+  margin-top: 20px;
+  text-decoration: none;
+  color: aliceblue;
+  background-color: #838cfa;
+  padding: 10px;
+  width: 250px;
+  text-align: center;
+  border: 2px solid #838cfa;
+  border-radius: 10px;
+  transition: 0.5s;
+}
+main a:hover{
+  color: #838cfa;
+  background-color: transparent;
+}
+
+/* Table Styling */
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+.result-table th,
+.result-table td {
+    border: 1px solid #838cfa;
+    padding: 12px;
+    text-align: left;
+    background-color: #838cfa;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.result-table tr:nth-child(even) {
+    background-color: #f8f9ff;
+}
+
+.result-table tr:hover {
+    background-color: #eef0ff;
+}
+
+/* Module Elements Header */
+.result-table td[colspan="2"] {
+    background-color: #f0f2ff;
+    text-align: center;
+    font-weight: bold;
+    color: #5046B9;
+}
+
+/* Final Score Row */
+.result-table tr:has(td:contains("Final Score")) {
+    background-color: #f0f2ff;
+    font-weight: bold;
+}
+
+/* Status Colors */
+.result-table td:last-child {
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-VD {
+    color: #198754;  /* green */
+    font-weight: bold;
+}
+
+.status-RT {
+    color: #dc3545;  /* red */
+    font-weight: bold;
+}
+
+.status-AJ {
+    color: #ffc107;  /* yellow */
+    font-weight: bold;
+}
+
+/* Score Column */
+.result-table td:nth-child(2) {
+    text-align: center;
+}
+
+/* Parent Module Name */
+.result-table td:first-child {
+    font-weight: bold;
+    color: #5046B9;
+}
+
+/* Element Rows */
+.element-row td:first-child {
+    padding-left: 25px;
+    font-style: italic;
+    color: #666;
+}
+
+.element-row td:last-child {
+    text-align: center;
+    color: #0d6efd;
+}
+
+/* Final Score Text */
+td:contains("Final Score") {
+    color: #5046B9;
+    font-weight: bold;
+}
+
+/* Final Score styling */
+td[class*="module-score"] {
+  color: #5046B9;  /* purple */
+  font-weight: bold;
+}

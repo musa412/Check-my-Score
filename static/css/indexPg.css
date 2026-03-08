@@ -1,0 +1,273 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    overflow-x: hidden;
+    background-color: white;
+}
+html{
+  scroll-behavior: smooth;
+}
+.hot {
+  text-align: center;
+  background-color: #838cfa;
+  color: white;
+  font-family: sans-serif;
+  height: 20px;
+}
+.top nav {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  background-color: white;
+  position: static;
+  z-index: 1000;
+  top: 0;
+}
+.top nav .logo {
+  width: 150px;
+  margin-right: 20px;
+}
+.top nav .logo img {
+  width: 100%;
+}
+.top nav ul {
+  list-style: none;
+}
+.top nav ul li {
+  display: inline-block;
+  margin: 0px 15px 0px 15px;
+}
+.top nav ul li a {
+  font-family: sans-serif;
+  text-decoration: none;
+  color: black;
+}
+.top nav ul li .active {
+  border-bottom: 2px solid black;
+}
+.top .contact a {
+  background-color: #838cfa;
+  color: white;
+  border-radius: 14px;
+  text-decoration: none;
+  padding: 6px;
+  font-family: sans-serif;
+  text-transform: capitalize;
+  transition: 0.5s;
+  border: 2px solid #838cfa;
+}
+nav ul li a:hover {
+  border-bottom: 2px solid black;
+}
+nav .contact:hover a {
+  background-color: transparent;
+  color: #838cfa;
+}
+header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: linear-gradient(#9199ee87, #9199ee87), url(/static/img/heade.jpeg);
+  padding-top: 70px;
+  padding-bottom: 100px;
+  background-position: center;
+  background-size: cover;
+}
+header p {
+  margin-bottom: 40px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 80px;
+  font-family: "Anton SC", sans-serif;
+  font-style: normal;
+  color: white;
+  text-transform: uppercase;
+  text-transform: capitalize;
+}
+header a button {
+  border: 3px solid #838cfa;
+  background-color: white;
+  border-radius: 30px;
+  transition: 0.5s;
+  height: 70px;
+  width: 200px;
+  text-decoration: none;
+  color: #838cfa;
+  font-size: 17px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: 0.5s;
+}
+header a button:hover {
+  background-color: #838cfa;
+  color: white;
+  cursor: pointer;
+}
+main nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  margin-top: 40px;
+}
+main nav .a,
+.b,
+.c {
+  width: 27%;
+  height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.562);
+  font-family: sans-serif;
+  z-index: 1;
+}
+main nav .a img,
+.b img,
+.c img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+}
+main nav .a h2,
+.b h2,
+.c h2 {
+  margin-bottom: 10px;
+}
+main nav .a p,
+.b p,
+.c p {
+  text-align: center;
+}
+main .service {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 30px;
+}
+main .service .text {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  font-family: sans-serif;
+}
+main .service .text ul {
+  list-style-position: inside;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  list-style-image: url(/static/img/list1.png);
+}
+main .service .text h4 {
+  color: #838cfa;
+}
+main .service .text h2 {
+  font-size: 30px;
+}
+main .service .text p {
+  font-weight: 200;
+}
+main .service img {
+  width: 40%;
+}
+main .video {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+main .video .titel {
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 16px;
+  color: #838cfa;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #000000;
+}
+main .video .vid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #5046b9;
+  padding: 20px 0px 20px 0px;
+}
+main .video .vid .text2 {
+  text-align: center;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 20px;
+  color: white;
+  margin-bottom: 20px;
+}
+main .video .vid .image {
+  width: 80%;
+  height: auto;
+  border-radius: 40px;
+  overflow: hidden;
+}
+main .video .vid .image img {
+  width: 100%;
+  height: auto;
+}
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #121212db;
+  width: 100%;
+}
+footer .content {
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  color: white;
+  font-size: 10px;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  margin-top: 9px;
+}
+footer .content .media {
+  margin-left: 150px;
+  display: flex;
+  flex-direction: row;
+}
+footer .content .media img,
+.location img {
+  width: 30px;
+  height: 30px;
+  margin-right: 7px;
+}
+footer .content .location {
+  display: flex;
+  flex-direction: row;
+}
+footer .content .media .list {
+  list-style-position: inside;
+}
+footer .content .media img {
+  width: 30px;
+  height: 30px;
+  margin-right: 7px;
+}
+
+footer .content .media .list {
+  list-style-position: inside;
+}
+footer .bat {
+  color: white;
+  font-weight: 200;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-size: 15px;
+  padding-bottom: 5px;
+}
+footer .logo img{
+  width: 150px;
+  margin-right: 250px;
+}

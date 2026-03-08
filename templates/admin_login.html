@@ -1,0 +1,98 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login</title>
+</head>
+<body>
+    <h2>Admin Login</h2>
+    <form action="{{ url_for('admin_login') }}" method="POST">
+        <label for="username">Username:</label>
+        <input type="text" name="username" required><br><br>
+        <label for="password">Password:</label>
+        <input type="password" name="password" required><br><br>
+        <input type="submit" value="Login">
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <ul>
+        {% for category, message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    {% endwith %}
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="/static/css/sheet.css">
+<style>
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div>
+        <h2>Welcome Back!</h2>
+        <p>
+          Please login to your dashboard to manage site content, monitor users, and configure system settings securely.
+        </p>
+      </div>
+      <img src="/static/img/login_adm.png" alt="Welcome Image" />
+      <br>
+      <a href="/" class="btn-back-home">Back to Home</a>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <h1>Admin Login</h1>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% set category, message = messages[-1] %}
+    {% if 'Maintenance mode' not in message and 'Login successful' not in message and 'You have been logged out.' not in message %}
+      <div class="alert alert-{{ category }}" role="alert">
+        {{ message }}
+      </div>
+    {% endif %}
+  {% endif %}
+{% endwith %}
+
+
+      <form method="POST"  id="loginForm" novalidate>
+        <label for="username">Admin Email</label>
+        <input type="text" id="username" name="username" required  />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required  />
+
+        <label for="secret_key">Authentication Code</label>
+        <input type="password" id="secret_key" name="secret_key" required/>
+
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    const form = document.getElementById('loginForm');
+form.addEventListener('submit', function(event) {
+  if (!form.checkValidity()) {
+    event.preventDefault(); 
+    alert('ATTENSION: Please fill out all fields.');
+  }
+});
+
+  </script>
+</body>
+</html> 
+
+

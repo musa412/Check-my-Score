@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- <link rel="stylesheet" href="/static/css/result.css" /> -->
+    <title>Student Result</title>
+    <style>
+        @media print {
+            @page {
+                size: A4;
+                margin: 1.5cm 0 0 0;
+            }
+            .no-print, nav, .top, .hot, footer, .media, .logo, .contact, .bat {
+                display: none !important;
+            }
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+            }
+            main {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .print-logo {
+                display: block !important;
+                margin: -70px auto 10px auto !important;
+                padding: 0 !important;
+            }
+            .content {
+                margin: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 10px !important;
+            }
+            .module-table {
+                box-shadow: none;
+                /* border: 1px solid #333; */
+            }
+            .information {
+                display: flex !important;
+                flex-direction: row !important;
+                justify-content: space-between !important;
+                gap: 30px !important;
+                margin-bottom: 0 !important;
+            }
+            .information .left, .information .right {
+                width: 48% !important;
+            }
+            .information h3 {
+                font-size: 13px !important;
+                margin: 2px 0 5px 0 !important;
+                font-weight: normal !important;
+            }
+            .information h3 strong {
+                font-weight: 600 !important;
+            }
+            .content h2, .content h4 {
+                margin-bottom: 8px !important;
+                margin-top: 8px !important;
+                font-size: 16px !important;
+            }
+            .module-table th, .module-table td {
+                padding: 4px 6px !important;
+            }
+            .pdf-footer {
+                display: block !important;
+                position: fixed !important;
+                left: 0 !important;
+                bottom: 0 !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                z-index: 1000;
+            }
+            .pdf-footer img {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 100% !important;
+                height: auto !important;
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .pdf-date {
+                display: block !important;
+                text-align: center !important;
+                font-size: 13px !important;
+                margin-bottom: 2mm !important;
+            }
+        }
+
+
+
+        * {
+  padding: 0;
+  margin: 0;
+}
+body{
+    width: 100%;
+    height: 100vh;
+    font-family: sans-serif;
+}
+.hot {
+  text-align: center;
+  background-color: #838cfa;
+  color: white;
+  font-family: sans-serif;
+  height: 20px;
+}
+.top nav {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  background-color: white;
+  position: static;
+  z-index: 1000;
+  top: 0;
+  box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.4);
+  margin-bottom: 50px;
+  border-radius: 10px;
+}
+.top nav .logo {
+  width: 150px;
+  margin-right: 20px;
+}
+.top nav .logo img {
+  width: 100%;
+}
+.top nav ul {
+  list-style: none;
+}
+.top nav ul li {
+  display: inline-block;
+  margin: 0px 15px 0px 15px;
+}
+.top nav ul li a {
+  font-family: sans-serif;
+  text-decoration: none;
+  color: black;
+}
+.top nav ul li .active {
+  border-bottom: 2px solid black;
+}
+.top .contact a {
+  background-color: #838cfa;
+  color: white;
+  border-radius: 14px;
+  text-decoration: none;
+  padding: 6px;
+  font-family: sans-serif;
+  text-transform: capitalize;
+  transition: 0.5s;
+  border: 2px solid #838cfa;
+}
+nav ul li a:hover {
+  border-bottom: 2px solid black;
+}
+nav .contact:hover a {
+  background-color: transparent;
+  color: #838cfa;
+}
+header{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+header h1{
+    color: #5046B9;
+    font-weight: 400;
+}
+header p{
+    width: 70%;
+    text-align: center;
+    margin-top: 20px;
+}
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #121212db;
+  width: 100%;
+}
+
+footer .content {
+  width: 80%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around; /* Fixed invalid value */
+  color: white;
+  font-size: 10px;
+  margin-top: 9px;
+}
+
+footer .content .media {
+  margin-left: 150px;
+  display: flex;
+  flex-direction: row;
+}
+
+footer .content .media img,
+footer .content .location img {
+  width: 30px;
+  height: 30px;
+  margin-right: 7px;
+}
+
+footer .content .location {
+  display: flex;
+  flex-direction: row;
+}
+
+footer .content .media .list {
+  list-style-position: inside;
+}
+
+footer .bat {
+  color: white;
+  font-weight: 200;
+  font-size: 15px;
+  padding-bottom: 5px;
+}
+footer .logo img{
+  width: 150px;
+  margin-right: 250px;
+}
+main{
+  display: flex;
+  align-items: center;
+  margin: 40px;
+  flex-direction: column;
+}
+main .print-logo {
+    display: none;
+    text-align: center;
+    margin-bottom: 10px;
+}
+main .content{
+  width: 80%;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid black;
+  border-radius: 20px;
+}
+main .content .information{
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+main .content .information .right ,.left{
+  text-align: left;
+}
+main .content table {
+  width: 100%;
+  border-spacing: 0px;
+  margin-top: 25px;
+  border-collapse: collapse;
+}
+main .content table tr th,
+main .content table tr td {
+  padding: 10px;
+  border: 1px solid black;
+}
+main a{
+  margin-top: 20px;
+  text-decoration: none;
+  color: aliceblue;
+  background-color: #838cfa;
+  padding: 10px;
+  width: 250px;
+  text-align: center;
+  border: 2px solid #838cfa;
+  border-radius: 10px;
+  transition: 0.5s;
+}
+main a:hover{
+  color: #838cfa;
+  background-color: transparent;
+}
+
+/* Table Styling */
+.result-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: white;
+}
+
+.result-table th,
+.result-table td {
+    border: 1px solid #838cfa;
+    padding: 12px;
+    text-align: left;
+    background-color: #838cfa;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.result-table tr:nth-child(even) {
+    background-color: #f8f9ff;
+}
+
+.result-table tr:hover {
+    background-color: #eef0ff;
+}
+
+/* Module Elements Header */
+.result-table td[colspan="2"] {
+    background-color: #f0f2ff;
+    text-align: center;
+    font-weight: bold;
+    color: #5046B9;
+}
+
+/* Final Score Row */
+.result-table tr:has(td:contains("Final Score")) {
+    background-color: #f0f2ff;
+    font-weight: bold;
+}
+
+/* Status Colors */
+.result-table td:last-child {
+    text-align: center;
+    font-weight: bold;
+}
+
+.status-VD {
+    color: #198754;  /* green */
+    font-weight: bold;
+}
+
+.status-RT {
+    color: #dc3545;  /* red */
+    font-weight: bold;
+}
+
+.status-AJ {
+    color: #ffc107;  /* yellow */
+    font-weight: bold;
+}
+
+/* Score Column */
+.result-table td:nth-child(2) {
+    text-align: center;
+}
+
+/* Parent Module Name */
+.result-table td:first-child {
+    font-weight: bold;
+    color: #5046B9;
+}
+
+/* Element Rows */
+.element-row td:first-child {
+    padding-left: 25px;
+    font-style: italic;
+    color: #666;
+}
+
+.element-row td:last-child {
+    text-align: center;
+    color: #0d6efd;
+}
+
+/* Final Score Text */
+td:contains("Final Score") {
+    color: #5046B9;
+    font-weight: bold;
+}
+
+/* Final Score styling */
+td[class*="module-score"] {
+  color: #5046B9;  /* purple */
+  font-weight: bold;
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="top no-print">
+        <div class="hot">
+            HOT ANNOUNCEMENT: The scores of the second semester of 2025 will be
+            published on 25 JUIN 2025. Stay Tuned.
+        </div>
+        <nav class="no-print">
+            <div class="logo">
+                <img src="/static/img/logo.png" alt="Company Logo" />
+            </div>
+            <ul>
+          <li>
+            <a href="/">
+              <i class="fa-solid fa-house"></i>
+              <span>home</span>
+            </a>
+          </li>
+          <li>
+            <a href="/services">
+              <i class="fa-solid fa-list"></i>
+              <span>services</span>
+            </a>
+          </li>
+          <li>
+            <a href="/tutorial">
+              <i class="fa-solid fa-book"></i>
+              <span>tutorial</span>
+            </a>
+          </li>
+          <li>
+            <a href="/about">
+              <i class="fa-solid fa-address-card"></i>
+              <span>about us</span>
+            </a>
+          </li>
+        </ul>
+            <div class="contact no-print">
+                <a href="/contact">
+                    <i class="fa-solid fa-envelope"></i>
+                    contact us
+                </a>
+            </div>
+        </nav>
+    </div>
+    <header>
+        <h1 class="no-print">STUDENT RESULT</h1>
+        <p class="no-print">
+            Attention: All data are provided by the administrator. We don't have permission to modify them. If you have issues with scores, contact the administrator.
+        </p>
+    </header>
+    <main>
+        <div class="print-logo" style="display:none; text-align:center; margin: 0 0 10px 0;">
+            <img src="{{ url_for('static', filename='img/pdf_logo.png', _external=True) }}" alt="" style="height:60px;" />
+        </div>
+        <div class="content">
+            <h2>Détails de l'étudiant</h2>
+            <h4 class="no-print">L'institution: <span>EST-LAAYOUNE</span></h4>
+            <div class="information">
+                <div class="left">
+                    <h3><strong>Nom & Prénom:</strong> {{ student_info.name }}</h3>
+                    <h3><strong>CNE:</strong> {{ student_info.CNE }}</h3>
+                    <h3><strong>CIN:</strong> {{ student_info.CIN }}</h3>
+                    <h3><strong>Filier:</strong> {{ student_info.major }}</h3>
+                </div>
+                <div class="right">
+                    <h3><strong>Semester:</strong> {{ student_info.semester }}</h3>
+                    <h3><strong>Session:</strong> {{ student_info.session }}</h3>
+                    <h3><strong>Année:</strong> {{ student_info.year }}</h3>
+                    <h3><strong>Total Modules:</strong> {{ total_modules }}</h3>
+                </div>
+            </div>
+            <hr />
+            <h2>Résultats:</h2>
+            <div class="module-results">
+                <!-- <h3 class="mb-4 no-print">Résultats</h3> -->
+                <div class="table-responsive">
+                    <table class="table table-bordered module-table">
+                        <thead class="module-header">
+            <tr>
+                <th>Module</th>
+                                <th>Note Module:</th>
+                                <th>Etats Module</th>
+            </tr>
+                        </thead>
+                        <tbody>
+                            {% for module_name, module_data in student_modules.items() %}
+                            {% set module_info = module_data.info %}
+                            {% set elements = module_data.elements %}
+
+                            
+                            
+                            {% if elements %}
+                            <!-- Composite module -->
+                            <tr>
+                                <td rowspan="{{ elements|length + 2 }}">{{ module_info.parent_name }}</td>
+                                <td colspan="2" class="text-center">Éléments nom // Éléments note</td>
+                            </tr>
+                            {% for element in elements %}
+                            <tr class="element-row">
+                                <td>{{ element.name }}</td>
+                                <td>{{ element.score }}</td>
+                </tr>
+            {% endfor %}
+                            <tr>
+                                <td class="module-score">Note module: {{ module_info.score }}</td>
+                                <td class="module-status status-{{ module_info.status }}">{{ module_info.status }}</td>
+                            </tr>
+                            {% else %}
+                            <!-- Simple module -->
+                            <tr>
+                                <td>{{ module_info.parent_name }}</td>
+                                <td class="module-score">Note module: {{ module_info.score }}</td>
+                                <td class="module-status status-{{ module_info.status }}">{{ module_info.status }}</td>
+                            </tr>
+                            {% endif %}
+                            {% endfor %}
+                        </tbody>
+        </table>
+                            <br><h3><strong>Semester Moyen:</strong> {{ final_result }}</h3>
+
+                </div>
+            </div>
+            <br />
+        </div>
+<a href="/result/pdf?cne={{ student_info.CNE }}&cin={{ student_info.CIN }}&name={{ student_info.name }}&major={{ student_info.major }}&semester={{ student_info.semester }}&session={{ student_info.session }}&year={{ student_info.year }}" class="no-print">
+    Download PDF
+</a>
+    </main>
+    <div class="pdf-date" style="display:none; text-align:center; font-size:13px; margin-bottom: 2mm;">
+       <b> Laâyoune, le </b><i>{{ now().strftime('%d/%m/%Y') }}</i>
+    </div>
+    <div class="pdf-footer" style="display:none; text-align:center; width:100%;">
+        <img src="{{ url_for('static', filename='img/pdf_footer.png', _external=True) }}" alt="" style="width:100%; max-width:100vw;" />
+    </div>
+    <footer class="no-print">
+        <div class="content">
+            <div class="logo">
+                <img src="/static/img/footer_logo.png" alt="logo" />
+            </div>
+            <div class="location">
+                <img src="/static/img/location.png" alt="Location Icon" />
+                <div class="text4">
+                    <h3>ECOLE SUPERIEURE DE TECHNOLOGIE DE LAAYOUNE</h3>
+                    <p>
+                        25 MARS LAAYOUNE,<br />
+                        SAKIA EL HAMRA,<br />
+                        MOROCCO
+                    </p>
+                </div>
+            </div>
+            <div class="media">
+                <img src="/static/img/sotial.png" alt="Social Media Icons" />
+                <div class="list">
+                    <h3>SOCIAL MEDIA</h3>
+                    <ul>
+                        <li>YOUTUBE</li>
+                        <li>LINKEDIN</li>
+                        <li>INSTAGRAM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="bat">
+            <p>Copyright © 2025. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

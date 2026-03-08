@@ -1,0 +1,504 @@
+/* *{
+    background-color:aquamarine;
+} */
+
+/* Base style for side bar links */
+.side_bar a {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+.side_bar a:hover {
+  background-color: rgba(0, 0, 0, 0.08); /* Slight hover highlight */
+  transform: translateX(6px);
+}
+
+/* Click effect (when holding click) */
+.side_bar a:active {
+  transform: scale(0.98);
+}
+
+/* Active/current page indicator */
+.side_bar a.active {
+  background-color: rgba(0, 0, 0, 0.1);
+  font-weight: bold;
+  border-left: 4px solid #4b0082; /* Purple left border */
+  padding-left: 8px; /* compensate for left border */
+}
+
+/* Optional: icon spacing */
+.side_bar a img {
+  margin-right: 8px;
+  width: 20px;
+  height: 20px;
+  transition: filter 0.3s ease;
+}
+
+/* Optional: color effect on icon when hovered */
+.side_bar a:hover img {
+  filter: brightness(1.1);
+}
+
+
+/* Base styling for the text spans */
+.side_bar a span {
+  color: inherit; /* normal text color */
+  transition: color 0.3s ease;
+}
+
+/* Highlight text only for active link */
+.side_bar a.active span.highlight-text {
+  color: #4b0082; /* Purple or your preferred highlight color */
+  font-weight: 700;
+}
+
+/* Optional: on hover, change color of the span */
+.side_bar a:hover span {
+  color: #6a52b1;
+}
+
+
+/* hana tasala hover */
+
+
+ .side_bar > img{
+    border: solid 1px;
+    border-radius:50px;
+    border-color:antiquewhite;
+    background-color:rgb(255, 255, 255)
+ }
+ .welc{
+    font-size:large;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color:aliceblue;
+    text-align:center;
+    font-weight:bold;
+ }
+
+ .show_data{
+    width:80%;
+    height:100%;
+    /* margin-top:10%; */
+ }
+.main_admin{
+    height:760px;
+ }
+ .header_admin{
+    background-color:rgba(18, 18, 18, 0.785);
+    padding:2px;
+    text-align:center;
+    font-size:10px;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color:azure;
+    font-weight:bold;
+ }
+ 
+ .main_admin{
+    display: flex;
+ }
+ .side_bar > img{
+    width:70%;
+    margin:auto;
+    align-items:center;
+ }
+ .side_bar > div{
+    margin:auto;
+}
+.side_bar{
+    display: flex;
+    flex-direction: column;
+    justify-content:space-between;
+    width:17%;
+    height:100%;
+    background-color:#838CFA;
+    margin-right:3%;
+}
+.analyse_admin{
+    gap:20px;
+}
+.analyse_admin > a, .other > a{
+    text-decoration:none;
+    margin-left:5px;
+    font-size:20px;
+    font-family: Andale Mono,AndaleMono,monospace; 
+    color:rgb(255, 255, 255);
+    margin-bottom:10%;
+}
+.analyse_admin, .other{
+    gap:2rem;
+}
+.analyse_admin > a >img, .other > a >img{
+    width:20px;
+    height:20px;
+    filter:invert(1);
+    margin-top:25px;
+
+}
+
+/* Body_Data */
+
+.part_1{
+    display:flex;
+    justify-content:space-around;
+    margin-top:10%;
+}
+.part_2{
+    display:flex;
+    justify-content:space-evenly; 
+    margin-top:10%;
+}
+
+
+
+
+/* hada dyal uplaod page */
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* Header warning */
+.header_admin {
+    background-color: #ffdddd;
+    color: #a94442;
+    padding: 10px 20px;
+    text-align: center;
+    font-weight: bold;
+    border-bottom: 2px solid #e6bebe;
+}
+
+/* Main layout */
+.main_admin {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.side_bar {
+    width: 250px;
+    background-color: #838cfa; /* NEW main color */
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh; /* ensures it fills the screen height */
+    overflow-y: auto;
+}
+
+.side_bar img {
+    width: 190px;
+    height: 60px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.welc {
+    margin: 20px 0;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.analyse_admin a,
+.other a {
+    display: flex;
+    align-items: flex-end;
+    color: white;
+    text-decoration: none;
+    margin: 12px 0;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.analyse_admin a:hover,
+.other a:hover {
+    color: #d2f3ff; /* light hover effect */
+}
+
+.analyse_admin img,
+.other img {
+    margin-right: 10px;
+}
+
+/* Main content */
+.show_data.container {
+    flex: 1;
+    padding: 30px;
+    background-color: #fff;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.show_data h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #838cfa;
+}
+
+.show_data h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+/* File upload form */
+form input[type="file"] {
+    padding: 8px;
+    margin-right: 10px;
+}
+
+form button {
+    background-color: #838cfa;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+form button:hover {
+    background-color: #626af0;
+}
+
+/* Flash message styles */
+.flash {
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.flash-danger {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.flash-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+/* Table styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table thead {
+    background-color: #838cfa;
+    color: white;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+table button {
+    background-color: crimson;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+table button:hover {
+    background-color: darkred;
+}
+
+/* Responsive (optional for laptops/tablets) */
+@media screen and (max-width: 1024px) {
+    .main_admin {
+        flex-direction: column;
+    }
+
+    .side_bar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+
+    .show_data.container {
+        margin: 10px;
+    }
+}
+
+
+
+
+/* hada dyaaal part statistic */
+
+
+.show_data {
+  flex: 1;
+  /* padding: 30px; */
+  background-color: #f9f9fb;
+}
+
+.part_1,
+.part_2 {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  justify-content: space-between;
+}
+
+.part_1 > div,
+.part_2 > div {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 20px;
+  flex: 1 1 260px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.part_1 > div:hover,
+.part_2 > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.part_1 img,
+.part_2 img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 15px;
+}
+
+.part_1 h2,
+.part_2 h2 {
+  font-size: 1.2rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.part_1 span,
+.part_2 span {
+  display: block;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.part_1 span span,
+.part_2 span span {
+  color: #111;
+  font-weight: bold;
+}
+
+/* Optional flair: Card highlight stripe */
+.part_1 > div::before,
+.part_2 > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(to bottom, #6a11cb, #2575fc);
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+
+/* Dyaaal matence page  */
+
+.maintenance {
+  max-width: 480px;
+  margin: 50px auto;
+  padding: 30px 25px;
+  background: #f8f9fa;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  text-align: center;
+}
+
+.maintenance h1 {
+  font-size: 2.4rem;
+  margin-bottom: 20px;
+  color: #4b0082; /* deep purple */
+  font-weight: 700;
+}
+
+.maintenance p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.maintenance strong {
+  font-weight: 700;
+  color: #d9534f; /* default: red (OFF) */
+}
+
+.maintenance strong.active {
+  color: #5cb85c; /* green (ON) */
+}
+
+.maintenance form button {
+  background-color: #4b0082;
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(75, 0, 130, 0.5);
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto 25px;
+  display: block;
+}
+
+.maintenance form button:hover {
+  background-color: #6a52b1;
+  box-shadow: 0 6px 20px rgba(106, 82, 177, 0.7);
+}
+
+.maintenance a {
+  color: #4b0082;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.25s ease;
+}
+
+.maintenance a:hover {
+  color: #6a52b1;
+  text-decoration: underline;
+}

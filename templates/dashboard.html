@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Admin Dashboard</title>
+<link rel="stylesheet" href="/static/css/style.css">
+    </head>
+    <body>
+        <header>
+            <div class="header_admin">
+                <p>ATTENSION: SET PASSWORD TO EACH EXCEL FILE BEFORE UPLOADING & CHECK ALL DATA CONTENT BEFORE CONFIRM UPOLAD</p>
+                <!-- <br>OUR WEB SOLUTION DOES'T RESONSABLE FOR ANY WRONG DATA OR MISTAKES IN FILE CONTENT <br> BECAUSE WE DONT HAVE PERMESSION TO EDIT OR UPDATE THE DAT INSIDE THE FILES -->
+            </div>
+        </header>
+        <main class="main_admin">
+
+
+            <div class="side_bar">
+
+                <img src="/static/img/logo.png"/><br>
+                <span class="welc">Welcome, <br> To Admin Pannel</span>
+
+                <div class="analyse_admin">
+                    <a href="#"  class="active"><img src="/static/img/bar-chart.png"> Statsctics</a><br>
+                    <a href="/admin/upload" > <img src="/static/img/file.png"> Scores DUT</a><br>
+                    <a href="#" onclick="return false;" style="color: gray;" ><img src="/static/img/file.png"> <del>Scores LP</del></a><br>
+                    <a href="{{ url_for('admin_maintenance') }}"><img src="/static/img/controle.png"> Maintenance</a>
+
+                    <br>
+                </div>
+
+                
+                <div class="other">
+                    <!-- <a href=""><img src="/static/img/profile.png"> Profile</a><br> -->
+                    <a href="{{ url_for('admin_logout') }}" onclick="return confirm('Logout?');"><img src="/static/img/logout.png"> Logout</a>
+
+                </div>
+
+            </div>
+
+        <div class="show_data">
+            <div class="part_1">
+                <div class="request">
+                    <img src="/static/img/request.png"><h2>Requests</h2>
+                    <span>Total Requests:<span>{{ total_requests }}</span></span>
+                </div>
+                <div class="T_Visitors">
+                    <img src="/static/img/T_vsitors.png"><h2>Visitors</h2>
+                    <span>Total Requests:<span>{{ total_visitors }}</span></span>
+                </div>
+                <div class="L_visitors">
+                    <img src="/static/img/L_vsitors.png"><h2>Live Users</h2>
+                    <span>Current Live Users:<span>{{ live_users }}</span></span>
+                </div>
+            </div>
+            <div class="part_2">
+                <div class="total_students">
+                    <img src="/static/img/students.png"><h2>Students</h2>
+                    <span>Total Students:<span>700</span></span>
+                </div>
+                <div class="total_students">
+                    <img src="/static/img/majors.png"><h2>Majors</h2>
+                    <span>Majors List:
+                        <span>CDL</span><br>
+                        <span>GC</span><br>
+                        <span>GB</span><br>
+                        <span>MDM</span>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+        </main>
+    </body>
+</html>

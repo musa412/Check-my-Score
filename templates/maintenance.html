@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Admin Dashboard-Maintenance Control</title>
+<link rel="stylesheet" href="/static/css/style.css">
+    </head>
+    <body>
+        <header>
+            <div class="header_admin">
+                <p>ATTENSION: SET PASSWORD TO EACH EXCEL FILE BEFORE UPLOADING & CHECK ALL DATA CONTENT BEFORE CONFIRM UPOLAD</p>
+                <!-- <br>OUR WEB SOLUTION DOES'T RESONSABLE FOR ANY WRONG DATA OR MISTAKES IN FILE CONTENT <br> BECAUSE WE DONT HAVE PERMESSION TO EDIT OR UPDATE THE DAT INSIDE THE FILES -->
+            </div>
+        </header>
+        <main class="main_admin">
+
+
+            <div class="side_bar">
+
+                <img src="/static/img/logo.png"/><br>
+                <span class="welc">Welcome, <br> To Admin Pannel</span>
+
+                <div class="analyse_admin">
+                    <a href="/admin/dashboard" ><img src="/static/img/bar-chart.png"> Statsctics</a><br>
+                    <a href="/admin/upload" > <img src="/static/img/file.png"> Scores DUT</a><br>
+                    <a href="#" onclick="return false;" style="color: gray;" ><img src="/static/img/file.png"> <del>Scores LP</del></a><br>
+                    <a href="{{ url_for('admin_maintenance') }}" class="active"><img src="/static/img/controle.png"> Maintenance</a>
+
+                    <br>
+                </div>
+
+                
+                <div class="other">
+                    <!-- <a href=""><img src="/static/img/profile.png"> Profile</a><br> -->
+                    <a href="{{ url_for('admin_logout') }}" onclick="return confirm('Logout?');"><img src="/static/img/logout.png"> Logout</a>
+
+                </div>
+
+            </div>
+
+ 
+
+            <div class="maintenance">
+  <h1>Maintenance Mode</h1>
+
+  <p class="maintenance-description">
+    Use this panel to toggle the maintenance mode of the website. When maintenance mode is enabled, the site will be temporarily unavailable to regular users.
+  </p>
+
+  <p>Status: 
+    <strong class="{{ 'active' if status else '' }}">
+      {{ 'ON' if status else 'OFF' }}
+    </strong>
+  </p>
+
+  <form method="POST" class="maintenance-form">
+    {% if status %}
+      <button name="status" value="off" type="submit">Disable Maintenance</button>
+    {% else %}
+      <button name="status" value="on" type="submit">Enable Maintenance</button>
+    {% endif %}
+  </form>
+
+</div>
+
+  <!-- <a href="{{ url_for('admin_upload') }}">← Back to Admin Dashboard</a> -->
+        </main>
+    </body>
+</html>
